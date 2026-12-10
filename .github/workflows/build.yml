@@ -1,0 +1,42 @@
+name: Build SonmezPolisPlugin
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  ASSETTO_SERVER_TAG: v0.0.55-pre44
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: AssettoServer kaynağını indir (${{ env.ASSETTO_SERVER_TAG }})
+        run: git clone --depth 1 --branch "$ASSETTO_SERVER_TAG" https://github.com/compujuckel/AssettoServer.git AssettoServer-src
+
+      - name: Plugin'i AssettoServer/Plugins içine kopyala
+        run: cp -r SonmezPolisPlugin AssettoServer-src/Plugins/SonmezPolisPlugin
+
+      - name: .NET 11 SDK kur
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Derle (Windows x64)
+        working-directory: AssettoServer-src/Plugins/SonmezPolisPlugin
+        run: dotnet publish -c Release --runtime win-x64
+
+      - name: Derle (Linux x64)
+        working-directory: AssettoServer-src/Plugins/SonmezPolisPlugin
+        run: dotnet publish -c Release --runtime linux-x64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SonmezPolisPlugin-win-x64
+          path: AssettoServer-src/out-win-x64/plugins/SonmezPolisPlugin/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SonmezPolisPlugin-linux-x64
+          path: AssettoServer-src/out-linux-x64/plugins/SonmezPolisPlugin/
