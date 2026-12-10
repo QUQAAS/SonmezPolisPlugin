@@ -40,6 +40,9 @@ public class PolisPlugin : IHostedService
 
         cspClientMessageTypeManager.RegisterOnlineEvent<PolisCmdPacket>(OnCmd);
         cspClientMessageTypeManager.RegisterOnlineEvent<PolisTargetPacket>(OnTarget);
+        // sunucudan oyuncuya giden paketler de kayitli olmali (AssettoServer TeleportCarPacket'i de boyle kaydediyor)
+        cspClientMessageTypeManager.RegisterOnlineEvent<PolisStatePacket>((_, _) => { });
+        cspClientMessageTypeManager.RegisterOnlineEvent<PolisPlacePacket>((_, _) => { });
         _entryCarManager.ClientConnected += OnClientConnected;
         _entryCarManager.ClientDisconnected += OnClientDisconnected;
     }
