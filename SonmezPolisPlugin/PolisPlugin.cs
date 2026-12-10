@@ -107,7 +107,7 @@ public class PolisPlugin : IHostedService
                 {
                     if (me.Partner != None) { SendState(me, 5); return; }
                     var other = TryGetConnected(packet.Target);
-                    if (other == null || other.Id == me.Id) { SendState(me, 0); return; }
+                    if (other == null || other.SessionId == me.Id) { SendState(me, 0); return; }
                     var otherP = Get(other.SessionId);
                     if (otherP.Partner != None) { SendState(me, 5); return; }
                     if (packet.Role != 1 && packet.Role != 2) return;
